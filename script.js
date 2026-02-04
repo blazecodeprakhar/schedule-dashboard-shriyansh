@@ -24,21 +24,11 @@ const timetable = [
                 credits: 4
             },
             {
-                code: 'CSN204',
-                name: 'Operating Systems',
-                type: 'Lecture-1',
-                time: '13:00-13:50',
-                location: 'VED4F 402 LH 1',
-                instructor: 'Riya Dhama',
-                bucket: 'Discipline Core',
-                credits: 4
-            },
-            {
                 code: 'MAN202',
                 name: 'Probability and Statistics',
                 type: 'Lecture-1',
                 time: '14:00-14:50',
-                location: 'VEDSF 226 LH 04',
+                location: 'VED5F 226 LH 04',
                 instructor: 'Sandeep Sharma',
                 bucket: 'Core Maths',
                 credits: 4
@@ -53,7 +43,7 @@ const timetable = [
                 name: 'Probability and Statistics',
                 type: 'Lecture-2',
                 time: '09:00-09:50',
-                location: 'VEDSF 226 LH 04',
+                location: 'VED5F 226 LH 04',
                 instructor: 'Sandeep Sharma',
                 bucket: 'Core Maths',
                 credits: 4
@@ -63,7 +53,7 @@ const timetable = [
                 name: 'Database Management Systems',
                 type: 'Lecture-2',
                 time: '13:00-13:50',
-                location: 'VEDSF 226 LH 04',
+                location: 'VED5F 226 LH 04',
                 instructor: 'Anuj Kumar Yadav',
                 bucket: 'Discipline Core',
                 credits: 4
@@ -77,16 +67,6 @@ const timetable = [
                 instructor: 'Shreya Deoli',
                 bucket: 'Discipline Core',
                 credits: 4
-            },
-            {
-                code: 'CSN204',
-                name: 'Operating Systems',
-                type: 'Lecture-2',
-                time: '15:00-15:50',
-                location: 'VED4F 402 LH 1',
-                instructor: 'Riya Dhama',
-                bucket: 'Discipline Core',
-                credits: 4
             }
         ]
     },
@@ -98,7 +78,7 @@ const timetable = [
                 name: 'Database Management Systems',
                 type: 'Lecture-3',
                 time: '10:00-10:50',
-                location: 'VEDSF 227 LH 05',
+                location: 'VED5F 227 LH 05',
                 instructor: 'Anuj Kumar Yadav',
                 bucket: 'Discipline Core',
                 credits: 4
@@ -110,16 +90,6 @@ const timetable = [
                 time: '11:00-11:50',
                 location: 'VED4F 402 LH 1',
                 instructor: 'Shreya Deoli',
-                bucket: 'Discipline Core',
-                credits: 4
-            },
-            {
-                code: 'CSN204',
-                name: 'Operating Systems',
-                type: 'Practical-2',
-                time: '13:00-14:50',
-                location: 'VED5F 505-5 Computer Lab 5',
-                instructor: 'Riya Dhama',
                 bucket: 'Discipline Core',
                 credits: 4
             },
@@ -143,7 +113,7 @@ const timetable = [
                 name: 'Probability and Statistics',
                 type: 'Lecture-3',
                 time: '09:00-09:50',
-                location: 'VEDSF 226 LH 04',
+                location: 'VED5F 226 LH 04',
                 instructor: 'Sandeep Sharma',
                 bucket: 'Core Maths',
                 credits: 4
@@ -163,7 +133,7 @@ const timetable = [
                 name: 'Database Management Systems',
                 type: 'Practical-2',
                 time: '13:00-14:50',
-                location: 'VEDSF 223-A Computer Lab',
+                location: 'VED5F 223 A Computer Lab',
                 instructor: 'Anuj Kumar Yadav',
                 bucket: 'Discipline Core',
                 credits: 4
@@ -188,19 +158,9 @@ const timetable = [
                 name: 'Probability and Statistics',
                 type: 'Lecture-4',
                 time: '10:00-10:50',
-                location: 'VEDSF 226 LH 04',
+                location: 'VED5F 226 LH 04',
                 instructor: 'Sandeep Sharma',
                 bucket: 'Core Maths',
-                credits: 4
-            },
-            {
-                code: 'CSN204',
-                name: 'Operating Systems',
-                type: 'Lecture-3',
-                time: '11:00-11:50',
-                location: 'VED4F 402 LH 1',
-                instructor: 'Riya Dhama',
-                bucket: 'Discipline Core',
                 credits: 4
             },
             {
@@ -218,7 +178,6 @@ const timetable = [
 ];
 
 // Global state
-let notificationsEnabled = false;
 let currentClass = null;
 let nextClass = null;
 let timerInterval = null;
@@ -246,14 +205,8 @@ document.addEventListener('DOMContentLoaded', () => {
         renderTimetable(initialView);
     }
 
-    updateCurrentClass();
-    setupNotificationButton();
-
     // Update every second
     setInterval(updateCurrentClass, 1000);
-
-    // Check for notifications every minute
-    setInterval(checkUpcomingClass, 60000);
 });
 
 // Initialize day selector
@@ -590,107 +543,7 @@ function parseTimeRange(timeRange) {
 
 
 
-// Setup notification button
-function setupNotificationButton() {
-    const btn = document.getElementById('enableNotifications');
 
-    btn.addEventListener('click', async () => {
-        if (!('Notification' in window)) {
-            alert('This browser does not support notifications');
-            return;
-        }
-
-        if (Notification.permission === 'granted') {
-            notificationsEnabled = !notificationsEnabled;
-            updateNotificationButton();
-            if (notificationsEnabled) {
-                new Notification('Notifications Enabled', {
-                    body: 'You will receive notifications for upcoming classes',
-                    icon: '📚'
-                });
-            }
-        } else if (Notification.permission !== 'denied') {
-            const permission = await Notification.requestPermission();
-            if (permission === 'granted') {
-                notificationsEnabled = true;
-                updateNotificationButton();
-                new Notification('Notifications Enabled', {
-                    body: 'You will receive notifications for upcoming classes',
-                    icon: '📚'
-                });
-            }
-        }
-    });
-
-    updateNotificationButton();
-}
-
-// Update notification button
-function updateNotificationButton() {
-    const btn = document.getElementById('enableNotifications');
-    if (notificationsEnabled) {
-        btn.classList.add('enabled');
-        btn.innerHTML = `
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-            </svg>
-            <span>Notifications On</span>
-        `;
-    } else {
-        btn.classList.remove('enabled');
-        btn.innerHTML = `
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-            </svg>
-            <span>Enable Notifications</span>
-        `;
-    }
-}
-
-
-// Notification State
-let lastNotified = { code: null, type: null };
-
-// Check for upcoming class
-function checkUpcomingClass() {
-    if (!notificationsEnabled || !nextClass) return;
-
-    const now = new Date();
-    const currentTime = now.getHours() * 60 + now.getMinutes();
-    const [startTime] = parseTimeRange(nextClass.time);
-    const minutesUntil = startTime - currentTime;
-
-    // Reset state if class changed
-    if (lastNotified.code !== nextClass.code) {
-        lastNotified = { code: nextClass.code, type: null };
-    }
-
-    // Notify 10 minutes before class (Window: 9-11 mins to be safe)
-    if (minutesUntil <= 10 && minutesUntil > 5 && lastNotified.type !== '10m') {
-        new Notification(`Class Starting Soon! 🔔`, {
-            body: `${nextClass.name} starts in ${minutesUntil} minutes at ${nextClass.location}`,
-            icon: 'https://cdn-icons-png.flaticon.com/512/2645/2645897.png', // Generic book icon
-            vibrate: [200, 100, 200],
-            tag: 'class-reminder-10',
-            requireInteraction: true
-        });
-        lastNotified.type = '10m';
-    }
-
-    // Notify 5 minutes before class (Window: 1-5 mins)
-    if (minutesUntil <= 5 && minutesUntil > 0 && lastNotified.type !== '5m') {
-        new Notification(`Hurry Up! Class in 5m ⏰`, {
-            body: `Head to ${nextClass.location} for ${nextClass.code}`,
-            icon: 'https://cdn-icons-png.flaticon.com/512/2645/2645897.png',
-            vibrate: [500, 200, 500],
-            tag: 'class-reminder-5',
-            requireInteraction: true
-        });
-        lastNotified.type = '5m';
-    }
-}
 
 // Utility function
 function capitalizeFirst(str) {

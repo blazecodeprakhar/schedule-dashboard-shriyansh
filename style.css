@@ -58,6 +58,12 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+    -webkit-user-select: none;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
 }
 
 /* Atmospheric Glow Background */
@@ -924,5 +930,122 @@ body::after {
         transform: scale(1);
         margin: 4px 0;
         /* Add space around active card */
+    }
+}
+
+
+
+
+/* Footer */
+.app-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    margin-top: auto;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-link {
+    position: relative;
+    padding: 10px 20px;
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 100px;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    /* Ensure border doesn't leak */
+}
+
+.footer-logo {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.footer-link:hover .footer-logo {
+    opacity: 1;
+}
+
+/* The glowing ray border container */
+.footer-link::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    /* Large enough to cover the button when spinning */
+    height: 500%;
+    /* Extra height for the aspect ratio */
+    z-index: -1;
+    /* Smooth seamless gradient */
+    background: conic-gradient(from 90deg at 50% 50%,
+            transparent 0%,
+            transparent 40%,
+            var(--accent-primary) 50%,
+            var(--accent-secondary) 60%,
+            transparent 100%);
+    animation: rotateRay 3s linear infinite;
+    filter: blur(20px);
+    /* Soft glow */
+    will-change: transform;
+    /* Hardware acceleration */
+    transform: translate(-50%, -50%);
+}
+
+/* The inner background to cover the center of the gradient */
+.footer-link::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    background: #020617;
+    border-radius: 100px;
+    z-index: -1;
+}
+
+.footer-link span {
+    position: relative;
+    z-index: 1;
+    background: var(--accent-gradient-text);
+    /* Default colored gradient */
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.5px;
+    text-transform: lowercase;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(129, 140, 248, 0.3);
+}
+
+.footer-link:hover span {
+    text-shadow: 0 0 25px rgba(129, 140, 248, 0.6);
+    filter: brightness(1.2);
+}
+
+.footer-link:hover::before {
+    filter: blur(15px);
+    /* Sharpen slightly on hover */
+    animation-duration: 1.5s;
+}
+
+@keyframes rotateRay {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
     }
 }
